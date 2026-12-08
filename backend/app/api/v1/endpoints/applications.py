@@ -612,11 +612,13 @@ async def create_lead_inquiry(
             )
         try:
             verify_url = "https://challenges.cloudflare.com/turnstile/v0/siteverify"
-            post_data = urllib.parse.urlencode({
-                "secret": config.turnstile_secret_key,
-                "response": turnstile_tok,
-                "remoteip": user_ip or "",
-            }).encode("utf-8")
+            post_data = urllib.parse.urlencode(
+                {
+                    "secret": config.turnstile_secret_key,
+                    "response": turnstile_tok,
+                    "remoteip": user_ip or "",
+                }
+            ).encode("utf-8")
             req = urllib.request.Request(verify_url, data=post_data, method="POST")
             with urllib.request.urlopen(req, timeout=5) as resp:
                 turnstile_result = json.loads(resp.read().decode("utf-8"))
@@ -635,7 +637,9 @@ async def create_lead_inquiry(
             logger.warning(f"Turnstile verification request issue: {t_err}")
 
     # Document Intake Policy Enforcement
-    policy = getattr(config, "document_intake_policy", "DISABLED") if config else "DISABLED"
+    policy = (
+        getattr(config, "document_intake_policy", "DISABLED") if config else "DISABLED"
+    )
     intake_token = inquiry_data.intake_token
     intake_session = None
     if intake_token:
@@ -659,7 +663,9 @@ async def create_lead_inquiry(
                 .filter(LeadDocument.intake_session_id == intake_session.id)
                 .all()
             )
-            has_passport = any(d.document_type == "passport_bio_page" for d in session_docs)
+            has_passport = any(
+                d.document_type == "passport_bio_page" for d in session_docs
+            )
             has_study = any(
                 d.document_type in ["study_confirmation", "student_id", "isic"]
                 for d in session_docs
@@ -811,7 +817,9 @@ async def upload_intake_document(
 ) -> LeadDocumentItemSchema:
     """Upload a sensitive document (passport bio page / study confirmation) under a valid temporary intake session."""
     config = db.query(SystemConfig).first()
-    policy = getattr(config, "document_intake_policy", "DISABLED") if config else "DISABLED"
+    policy = (
+        getattr(config, "document_intake_policy", "DISABLED") if config else "DISABLED"
+    )
     if policy == "DISABLED":
         raise HTTPException(
             status_code=403,

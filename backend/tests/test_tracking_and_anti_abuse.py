@@ -84,7 +84,11 @@ def test_honeypot_discards_silently(client: TestClient, db):
     assert "FV-20261013-SPAM" in resp.json()["reference_number"]
 
     # Verify lead was not saved to database
-    lead = db.query(LeadInquiry).filter(LeadInquiry.email == "bot_spam@example.com").first()
+    lead = (
+        db.query(LeadInquiry)
+        .filter(LeadInquiry.email == "bot_spam@example.com")
+        .first()
+    )
     assert lead is None
 
 

@@ -625,8 +625,14 @@ class SystemConfigAdmin(ModelView, model=SystemConfig):
         document_intake_policy=dict(
             choices=[
                 ("DISABLED", "DISABLED (Default: No sensitive document collection)"),
-                ("VERIFIED_LEAD", "VERIFIED_LEAD (Collect documents after contact verification)"),
-                ("INITIAL_REQUIRED", "INITIAL_REQUIRED (Passport photo page and study proof required before final submission)"),
+                (
+                    "VERIFIED_LEAD",
+                    "VERIFIED_LEAD (Collect documents after contact verification)",
+                ),
+                (
+                    "INITIAL_REQUIRED",
+                    "INITIAL_REQUIRED (Passport photo page and study proof required before final submission)",
+                ),
             ],
             label="Document Intake Policy",
             description="Decoupled from distribution mode. Requires written evidence ID before switching to INITIAL_REQUIRED.",
@@ -634,7 +640,10 @@ class SystemConfigAdmin(ModelView, model=SystemConfig):
         anti_abuse_mode=dict(
             choices=[
                 ("NORMAL", "NORMAL (Honeypot, IP rate-limiting, duplicate prevention)"),
-                ("STRICT", "STRICT (Enforces Turnstile captcha and stricter IP limits)"),
+                (
+                    "STRICT",
+                    "STRICT (Enforces Turnstile captcha and stricter IP limits)",
+                ),
             ],
             label="Anti-Abuse Mode",
         ),
@@ -642,7 +651,10 @@ class SystemConfigAdmin(ModelView, model=SystemConfig):
             choices=[
                 ("NONE", "NONE (Direct intake without OTP)"),
                 ("EMAIL_OTP", "EMAIL_OTP (Sends 6-digit verification code to email)"),
-                ("STRICT", "STRICT (Mandatory email verification before upload/submission)"),
+                (
+                    "STRICT",
+                    "STRICT (Mandatory email verification before upload/submission)",
+                ),
             ],
             label="Contact Verification Mode",
         ),

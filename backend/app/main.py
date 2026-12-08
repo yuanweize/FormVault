@@ -309,7 +309,7 @@ def auto_upgrade_schema(bind_engine):
                 if "accepted_study_proof_types" not in cfg_cols:
                     conn.execute(
                         text(
-                            "ALTER TABLE system_config ADD COLUMN accepted_study_proof_types VARCHAR(255) DEFAULT '[\"confirmation_of_study\", \"student_id\", \"isic\"]' NOT NULL"
+                            'ALTER TABLE system_config ADD COLUMN accepted_study_proof_types VARCHAR(255) DEFAULT \'["confirmation_of_study", "student_id", "isic"]\' NOT NULL'
                         )
                     )
                 if "document_collection_approved" not in cfg_cols:
@@ -574,19 +574,27 @@ def auto_upgrade_schema(bind_engine):
                 lead_cols = {c["name"] for c in inspector.get_columns("lead_inquiries")}
                 if "czech_city" not in lead_cols:
                     conn.execute(
-                        text("ALTER TABLE lead_inquiries ADD COLUMN czech_city VARCHAR(100) NULL")
+                        text(
+                            "ALTER TABLE lead_inquiries ADD COLUMN czech_city VARCHAR(100) NULL"
+                        )
                     )
                 if "current_insurance_expiry_date" not in lead_cols:
                     conn.execute(
-                        text("ALTER TABLE lead_inquiries ADD COLUMN current_insurance_expiry_date DATE NULL")
+                        text(
+                            "ALTER TABLE lead_inquiries ADD COLUMN current_insurance_expiry_date DATE NULL"
+                        )
                     )
                 if "passport_file_id" not in lead_cols:
                     conn.execute(
-                        text("ALTER TABLE lead_inquiries ADD COLUMN passport_file_id VARCHAR(36) NULL")
+                        text(
+                            "ALTER TABLE lead_inquiries ADD COLUMN passport_file_id VARCHAR(36) NULL"
+                        )
                     )
                 if "study_confirmation_file_id" not in lead_cols:
                     conn.execute(
-                        text("ALTER TABLE lead_inquiries ADD COLUMN study_confirmation_file_id VARCHAR(36) NULL")
+                        text(
+                            "ALTER TABLE lead_inquiries ADD COLUMN study_confirmation_file_id VARCHAR(36) NULL"
+                        )
                     )
 
             conn.commit()
