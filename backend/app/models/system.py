@@ -158,7 +158,9 @@ class SystemConfig(Base):
     document_collection_approved_at = Column(DateTime, nullable=True)
 
     # Anti-Abuse & Seriousness Gate
-    anti_abuse_mode = Column(String(30), default="NORMAL", nullable=False)  # NORMAL, STRICT
+    anti_abuse_mode = Column(
+        String(30), default="NORMAL", nullable=False
+    )  # NORMAL, STRICT
     turnstile_enabled = Column(Boolean, default=False, nullable=False)
     turnstile_site_key = Column(String(150), nullable=True)
     turnstile_secret_key = Column(String(150), nullable=True)

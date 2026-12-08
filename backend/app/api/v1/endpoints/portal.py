@@ -111,7 +111,8 @@ def get_portal_public_config(db: Session = Depends(get_db)) -> PortalPublicConfi
         dpa_status=getattr(config, "dpa_status", "VERIFIED") or "VERIFIED",
         lead_only_fallback_url=getattr(config, "lead_only_fallback_url", None),
         capabilities=caps.model_dump(),
-        document_intake_policy=getattr(config, "document_intake_policy", "DISABLED") or "DISABLED",
+        document_intake_policy=getattr(config, "document_intake_policy", "DISABLED")
+        or "DISABLED",
         passport_required=bool(getattr(config, "passport_required", False)),
         study_proof_required=bool(getattr(config, "study_proof_required", False)),
         accepted_study_proof_types=getattr(
@@ -419,9 +420,18 @@ def get_lead_intake_recipe(db: Session = Depends(get_db)):
                         "required": False,
                         "label_key": "components.leadForm.fields.gender",
                         "options": [
-                            {"value": "male", "label_key": "components.leadForm.genderOptions.male"},
-                            {"value": "female", "label_key": "components.leadForm.genderOptions.female"},
-                            {"value": "prefer_not_to_say", "label_key": "components.leadForm.genderOptions.preferNotToSay"},
+                            {
+                                "value": "male",
+                                "label_key": "components.leadForm.genderOptions.male",
+                            },
+                            {
+                                "value": "female",
+                                "label_key": "components.leadForm.genderOptions.female",
+                            },
+                            {
+                                "value": "prefer_not_to_say",
+                                "label_key": "components.leadForm.genderOptions.preferNotToSay",
+                            },
                         ],
                     },
                 ],
@@ -547,9 +557,18 @@ def get_lead_intake_recipe(db: Session = Depends(get_db)):
                         "required": True,
                         "label_key": "components.leadForm.fields.preferredContact",
                         "options": [
-                            {"value": "email", "label_key": "components.leadForm.contactMethods.email"},
-                            {"value": "wechat", "label_key": "components.leadForm.contactMethods.wechat"},
-                            {"value": "phone", "label_key": "components.leadForm.contactMethods.phone"},
+                            {
+                                "value": "email",
+                                "label_key": "components.leadForm.contactMethods.email",
+                            },
+                            {
+                                "value": "wechat",
+                                "label_key": "components.leadForm.contactMethods.wechat",
+                            },
+                            {
+                                "value": "phone",
+                                "label_key": "components.leadForm.contactMethods.phone",
+                            },
                         ],
                     },
                     {
