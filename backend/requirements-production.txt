@@ -13,7 +13,7 @@ cryptography==46.0.6
 
 # Security
 passlib[bcrypt]==1.7.4
-python-multipart==0.0.26
+python-multipart==0.0.31
 
 # Email
 aiosmtplib==3.0.1
