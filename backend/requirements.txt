@@ -10,7 +10,7 @@ greenlet>=3.0.0
 alembic>=1.13.1
 pymysql>=1.1.1
 psycopg2-binary>=2.9.9
-cryptography>=44.0.1
+cryptography>=50.0.0
 
 # Security
 passlib[bcrypt]>=1.7.4
